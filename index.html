@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Web Development Assignments (1 - 13)</title>
+    <style>
+        :root {
+            --bg-main: #f1f5f9;
+            --sidebar-bg: #0f172a;
+            --sidebar-hover: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-glow: rgba(59, 130, 246, 0.28);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            width: 320px;
+            background-color: var(--sidebar-bg);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #1e293b;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: #090d16;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.18rem;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .search-box {
+            padding: 12px 14px 4px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .assignment-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 12px 18px;
+        }
+
+        .assignment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .assignment-list::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        .nav-item {
+            padding: 11px 14px;
+            margin-bottom: 6px;
+            border-radius: 9px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            transition: all 0.2s ease;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background-color: var(--sidebar-hover);
+            color: #ffffff;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #ffffff;
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+
+        .num-pill {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .nav-item.active .num-pill {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+        }
+
+        .nav-info {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .nav-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-sub {
+            font-size: 0.74rem;
+            opacity: 0.78;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        /* Right Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--bg-main);
+        }
+
+        .topbar {
+            background: var(--card-bg);
+            padding: 14px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .title-area h1 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .title-area p {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-group {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 9px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--accent);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .open-btn {
+            text-decoration: none;
+            background: var(--sidebar-bg);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .open-btn:hover {
+            background: var(--accent);
+        }
+
+        .nav-arrows {
+            display: flex;
+            gap: 6px;
+        }
+
+        .arrow-btn {
+            border: 1px solid var(--border-color);
+            background: #fff;
+            color: #334155;
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.84rem;
+        }
+
+        .arrow-btn:hover:not(:disabled) {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .arrow-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Viewer Container */
+        .viewer-container {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .preview-frame-wrapper {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+        }
+
+        .code-view {
+            display: none;
+            flex: 1;
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            overflow: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            position: relative;
+        }
+
+        .copy-code-btn {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @media (max-width: 820px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                overflow: auto;
+            }
+            .sidebar {
+                width: 100%;
+                max-height: 270px;
+            }
+            .viewer-container {
+                height: 75vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Web Practicals <span style="font-size:0.75rem; background:#1e293b; padding:3px 8px; border-radius:12px; color:#60a5fa;">13 Files</span></h2>
+            <p>HTML, CSS & JavaScript Assignments</p>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search assignment..." onkeyup="filterList()">
+        </div>
+        <div class="assignment-list" id="assignmentList"></div>
+    </aside>
+
+    <!-- Right Main Panel -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="title-area">
+                <h1 id="displayTitle">Assignment 1: Leap Year Checker</h1>
+                <p id="displayDesc">Check whether a given year is a leap year using conditional logic.</p>
+            </div>
+
+            <div class="actions">
+                <div class="tab-group">
+                    <button class="tab-btn active" id="btnPreview" onclick="switchMode('preview')">Live Output</button>
+                    <button class="tab-btn" id="btnCode" onclick="switchMode('code')">Source Code</button>
+                </div>
+
+                <div class="nav-arrows">
+                    <button class="arrow-btn" id="prevBtn" onclick="changeAssignment(-1)">&larr; Prev</button>
+                    <button class="arrow-btn" id="nextBtn" onclick="changeAssignment(1)">Next &rarr;</button>
+                </div>
+
+                <a href="BCA_Javascript Work/Assignment1.html" target="_blank" class="open-btn" id="openNewTab">Open File &#8599;</a>
+            </div>
+        </header>
+
+        <div class="viewer-container">
+            <div class="preview-frame-wrapper" id="previewWrapper">
+                <iframe id="assignmentFrame" src="BCA_Javascript Work/Assignment1.html"></iframe>
+            </div>
+
+            <div class="code-view" id="codeWrapper">
+                <button class="copy-code-btn" onclick="copyCurrentCode()">Copy Code</button>
+                <pre id="codeContent"></pre>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const FOLDER_NAME = "BCA_Javascript Work";
+
+        const assignments = [
+            {
+                id: 1,
+                file: `${FOLDER_NAME}/Assignment1.html`,
+                title: "Leap Year Checker",
+                topic: "Conditional Logic (if-else)",
+                desc: "Takes a year input and checks if it is divisible by 4 (and not 100) or divisible by 400."
+            },
+            {
+                id: 2,
+                file: `${FOLDER_NAME}/Assignment2.html`,
+                title: "Armstrong Number Finder",
+                topic: "Loops & Math Operations",
+                desc: "Finds and displays all Armstrong numbers between a user-entered start and end limit."
+            },
+            {
+                id: 3,
+                file: `${FOLDER_NAME}/Assignment3.html`,
+                title: "Chess Board Layout",
+                topic: "Nested Loops & FontAwesome",
+                desc: "Dynamically renders an 8x8 alternating black-and-white chessboard with chess pieces."
+            },
+            {
+                id: 4,
+                file: `${FOLDER_NAME}/Assignment4.html`,
+                title: "Student Details Table",
+                topic: "2D Arrays & DOM Table",
+                desc: "Generates a styled HTML table of 15 student records from a JavaScript 2D array."
+            },
+            {
+                id: 5,
+                file: `${FOLDER_NAME}/Assignment5.html`,
+                title: "Three Lowest & Highest Numbers",
+                topic: "Array Traversal",
+                desc: "Finds the top 3 smallest and top 3 largest numbers from an array without built-in sort."
+            },
+            {
+                id: 6,
+                file: `${FOLDER_NAME}/Assignment6.html`,
+                title: "Alphabetical Sort of String",
+                topic: "String & Bubble Sort",
+                desc: "Sorts the characters of the string 'dEcole' alphabetically using case-insensitive comparison."
+            },
+            {
+                id: 7,
+                file: `${FOLDER_NAME}/Assignment7.html`,
+                title: "Password Strength Checker",
+                topic: "Regex & Real-Time Events",
+                desc: "Evaluates password strength (Poor, Average, Good) live as the user types using RegExp."
+            },
+            {
+                id: 8,
+                file: `${FOLDER_NAME}/Assignment8.html`,
+                title: "Dynamic Style Customizer",
+                topic: "Inline CSS Manipulation",
+                desc: "Applies custom text, font size, font color, and background color dynamically to a preview box."
+            },
+            {
+                id: 9,
+                file: `${FOLDER_NAME}/Assignment9.html`,
+                title: "Student Form (Popup Window)",
+                topic: "BOM window.open()",
+                desc: "Collects student details and prints them inside a newly opened browser popup window."
+            },
+            {
+                id: 10,
+                file: `${FOLDER_NAME}/Assignment10.html`,
+                title: "String Combinations",
+                topic: "Nested String Loops",
+                desc: "Generates all contiguous substring combinations of the word 'Mat' (M, Ma, Mat, a, at, t)."
+            },
+            {
+                id: 11,
+                file: `${FOLDER_NAME}/Assignment11.html`,
+                title: "Dynamic Navigation Bar",
+                topic: "DOM createElement()",
+                desc: "Creates a responsive menu bar (Home, About, Blog, Contact) dynamically via JavaScript."
+            },
+            {
+                id: 12,
+                file: `${FOLDER_NAME}/Assignment12.html`,
+                title: "Mouse Events on Multiple Images",
+                topic: "DOM Mouse Event Listeners",
+                desc: "Demonstrates click, mouseenter, mouseleave, dblclick, contextmenu, and mousemove on 6 images."
+            },
+            {
+                id: 13,
+                file: `${FOLDER_NAME}/Assignment13.html`,
+                title: "Number & Star Patterns",
+                topic: "Hover Events & Pattern Loops",
+                desc: "Generates Star, Mirrored Number, and Concentric Square patterns when hovering over cards."
+            }
+        ];
+
+        let currentIndex = 0;
+        let currentMode = "preview";
+
+        const listContainer = document.getElementById("assignmentList");
+        const displayTitle = document.getElementById("displayTitle");
+        const displayDesc = document.getElementById("displayDesc");
+        const assignmentFrame = document.getElementById("assignmentFrame");
+        const openNewTab = document.getElementById("openNewTab");
+        const codeContent = document.getElementById("codeContent");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        function renderSidebar() {
+            listContainer.innerHTML = "";
+            assignments.forEach((item, index) => {
+                const div = document.createElement("div");
+                div.className = "nav-item" + (index === currentIndex ? " active" : "");
+                div.dataset.search = `assignment ${item.id} ${item.title} ${item.topic}`.toLowerCase();
+                div.innerHTML = `
+                    <div class="num-pill">${item.id < 10 ? "0" + item.id : item.id}</div>
+                    <div class="nav-info">
+                        <div class="nav-title">Assignment ${item.id}: ${item.title}</div>
+                        <div class="nav-sub">${item.topic}</div>
+                    </div>
+                `;
+                div.onclick = () => selectAssignment(index);
+                listContainer.appendChild(div);
+            });
+        }
+
+        function selectAssignment(index) {
+            currentIndex = index;
+            const item = assignments[index];
+
+            displayTitle.textContent = `Assignment ${item.id}: ${item.title}`;
+            displayDesc.textContent = item.desc;
+            assignmentFrame.src = item.file;
+            openNewTab.href = item.file;
+
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === assignments.length - 1;
+
+            document.querySelectorAll(".nav-item").forEach((el, idx) => {
+                el.classList.toggle("active", idx === index);
+            });
+
+            fetch(item.file)
+                .then(res => res.text())
+                .then(text => {
+                    codeContent.textContent = text;
+                })
+                .catch(() => {
+                    codeContent.textContent = "Source code preview requires running via local server (Live Server / XAMPP), or click 'Open File' to view.";
+                });
+        }
+
+        function changeAssignment(step) {
+            const newIndex = currentIndex + step;
+            if (newIndex >= 0 && newIndex < assignments.length) {
+                selectAssignment(newIndex);
+            }
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            const previewWrapper = document.getElementById("previewWrapper");
+            const codeWrapper = document.getElementById("codeWrapper");
+            const btnPreview = document.getElementById("btnPreview");
+            const btnCode = document.getElementById("btnCode");
+
+            if (mode === "preview") {
+                previewWrapper.style.display = "flex";
+                codeWrapper.style.display = "none";
+                btnPreview.classList.add("active");
+                btnCode.classList.remove("active");
+            } else {
+                previewWrapper.style.display = "none";
+                codeWrapper.style.display = "block";
+                btnPreview.classList.remove("active");
+                btnCode.classList.add("active");
+            }
+        }
+
+        function copyCurrentCode() {
+            navigator.clipboard.writeText(codeContent.textContent);
+            const btn = document.querySelector(".copy-code-btn");
+            btn.textContent = "Copied!";
+            setTimeout(() => btn.textContent = "Copy Code", 1500);
+        }
+
+        function filterList() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            document.querySelectorAll(".nav-item").forEach(el => {
+                el.style.display = el.dataset.search.includes(query) ? "flex" : "none";
+            });
+        }
+
+        renderSidebar();
+        selectAssignment(0);
+    </script>
+</body>
+</html>
